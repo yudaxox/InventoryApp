@@ -60,4 +60,10 @@ public class Inventory
         }
         return product;
     }
+
+    public void ChangePrice(string id, decimal newPrice)
+    {
+        Product product = GetProduct(id);
+        product.ChangePrice(newPrice);
+    }
 }

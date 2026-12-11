@@ -59,4 +59,13 @@ public class Product
     {
         return $"{Id} {Name}（{Category}）{Price:N0} 元，庫存 {Stock}";
     }
+
+    public void ChangePrice(decimal newPrice) 
+    {
+        if (newPrice <= 0) 
+        {
+            throw new ArgumentException("價格要大於 0");
+        }
+        Price = newPrice;
+    }
 }

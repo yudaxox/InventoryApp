@@ -23,6 +23,15 @@ TryRestock(inventory, "P003", 0);  // 數量不對
 Console.WriteLine();
 PrintAll(inventory);
 
+Console.WriteLine();
+Console.WriteLine("===== 改價格 =====");
+TryChangePrice(inventory, "P001", 18m);  // 成功
+TryChangePrice(inventory, "P001", 0m);   // 價格不對
+TryChangePrice(inventory, "P009", 50m);  // 沒有這個編號
+
+Console.WriteLine();
+PrintAll(inventory);
+
 partial class Program
 {
     // 印出全部商品，低於安全庫存的後面加（要補貨）
@@ -73,6 +82,19 @@ partial class Program
         catch (ArgumentException ex)
         {
             Console.WriteLine($"進貨 {id} {qty} 個：失敗，{ex.Message}");
+        }
+    }
+
+    static void TryChangePrice(Inventory inventory, string id, decimal newPrice) 
+    {
+        try
+        {
+            inventory.ChangePrice(id, newPrice);
+            Console.WriteLine($"改價 {id} 改成 {newPrice:N0} 元：成功");
+        }
+        catch (ArgumentException ex) 
+        {
+            Console.WriteLine($"改價 {id} 改成 {newPrice:N0} 元：失敗，{ex.Message}");
         }
     }
 }
