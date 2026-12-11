@@ -66,4 +66,14 @@ public class Inventory
         Product product = GetProduct(id);
         product.ChangePrice(newPrice);
     }
+
+    public void Remove(string id) 
+    {
+        Product product = GetProduct(id);
+        if (product.Stock > 0) 
+        {
+            throw new InvalidOperationException($"{product.Name} 還有 {product.Stock} 個，不能刪除");
+        }
+        _products.Remove(product);
+    }
 }

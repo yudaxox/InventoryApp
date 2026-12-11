@@ -32,6 +32,16 @@ TryChangePrice(inventory, "P009", 50m);  // 沒有這個編號
 Console.WriteLine();
 PrintAll(inventory);
 
+Console.WriteLine();
+Console.WriteLine("===== 刪除商品 =====");
+TryRemove(inventory, "P003");      // 還有庫存 → 不能刪
+TrySell(inventory, "P003", 24);    // 賣光
+TryRemove(inventory, "P003");      // 成功
+TryRemove(inventory, "P003");      // 已經刪掉了 → 找不到
+
+Console.WriteLine();
+PrintAll(inventory);
+
 partial class Program
 {
     // 印出全部商品，低於安全庫存的後面加（要補貨）
@@ -95,6 +105,23 @@ partial class Program
         catch (ArgumentException ex) 
         {
             Console.WriteLine($"改價 {id} 改成 {newPrice:N0} 元：失敗，{ex.Message}");
+        }
+    }
+
+    static void TryRemove(Inventory inventory, string id) 
+    {
+        try
+        {
+            inventory.Remove(id);
+            Console.WriteLine($"刪除 {id}：成功");
+        }
+        catch (InvalidOperationException ex)
+        {
+            Console.WriteLine($"刪除 {id}：失敗，{ex.Message}");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"刪除 {id}：失敗，{ex.Message}");
         }
     }
 }
