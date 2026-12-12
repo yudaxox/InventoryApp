@@ -14,7 +14,7 @@ while (isRunning)
     Console.WriteLine();
     Console.WriteLine("===== 庫存管理系統 =====");
     Console.WriteLine("1. 列出全部  2. 賣出  3. 進貨  4. 改價格  5. 刪除商品");
-    Console.WriteLine("6. 要補貨清單  7. 分類報表  0. 離開");
+    Console.WriteLine("6. 要補貨清單  7. 分類報表  8. 查分類  0. 離開");
     string choice = ReadText("請選擇：");
 
     switch (choice)
@@ -39,6 +39,9 @@ while (isRunning)
             break;
         case "7":
             PrintCategoryReport(inventory);
+            break;
+        case "8":
+            AskCategory(inventory);
             break;
         case "0":
             isRunning = false;
@@ -115,6 +118,26 @@ partial class Program
     {
         string id = ReadText("商品編號：").ToUpper();
         TryRemove(inventory, id);
+    }
+
+    static void AskCategory(Inventory inventory)
+    {
+        string category = ReadText("分類：");
+        Console.WriteLine($"===== {category} =====");
+        List<Product> list = inventory.GetByCategory(category);
+
+        if (list.Count == 0)
+        {
+            Console.WriteLine($"沒有「{category}」這個分類的商品");
+        }
+        else
+        {
+            foreach (Product p in list)
+            {
+                Console.WriteLine(p);
+            }
+            Console.WriteLine($"共 {list.Count} 項");
+        }
     }
 
 

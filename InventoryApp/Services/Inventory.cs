@@ -88,6 +88,13 @@ public class Inventory
             .ToList();
     }
 
+    public List<Product> GetByCategory(string category)
+    {
+        return _products
+            .Where(p => p.Category == category)
+            .OrderBy(p => p.Price)
+            .ToList();
+    }
 
     private Product GetProduct(string id)
     {
@@ -97,5 +104,5 @@ public class Inventory
             throw new ArgumentException($"找不到編號 {id}");
         }
         return product;
-    }
+    }  
 }
