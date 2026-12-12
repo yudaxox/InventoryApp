@@ -14,7 +14,7 @@ while (isRunning)
     Console.WriteLine();
     Console.WriteLine("===== 庫存管理系統 =====");
     Console.WriteLine("1. 列出全部  2. 賣出  3. 進貨  4. 改價格  5. 刪除商品");
-    Console.WriteLine("6. 要補貨清單  7. 分類報表  8. 查分類  0. 離開");
+    Console.WriteLine("6. 要補貨清單  7. 分類報表  8. 查分類  9. 新增商品  0. 離開");
     string choice = ReadText("請選擇：");
 
     switch (choice)
@@ -42,6 +42,9 @@ while (isRunning)
             break;
         case "8":
             AskCategory(inventory);
+            break;
+        case "9":
+            AskAdd(inventory);
             break;
         case "0":
             isRunning = false;
@@ -137,6 +140,27 @@ partial class Program
                 Console.WriteLine(p);
             }
             Console.WriteLine($"共 {list.Count} 項");
+        }
+    }
+
+    static void AskAdd(Inventory inventory)
+    {
+        string id = ReadText("編號：").ToUpper();
+        string name = ReadText("名稱：");
+        string category = ReadText("分類：");
+        decimal price = ReadDecimal("價格：");
+        int stock = ReadInt("庫存：");
+        int safetyStock = ReadInt("安全庫存：");
+
+        try
+        {
+            Product product = new Product(id, name, category, price, stock, safetyStock);
+            inventory.Add(product);
+            Console.WriteLine($"新增 {id}：成功");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"新增 {id}：失敗，{ex.Message}");
         }
     }
 
