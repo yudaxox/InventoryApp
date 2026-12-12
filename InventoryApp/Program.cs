@@ -14,7 +14,7 @@ while (isRunning)
     Console.WriteLine();
     Console.WriteLine("===== 庫存管理系統 =====");
     Console.WriteLine("1. 列出全部  2. 賣出  3. 進貨  4. 改價格  5. 刪除商品");
-    Console.WriteLine("0. 離開");
+    Console.WriteLine("6. 要補貨清單  7. 分類報表  0. 離開");
     string choice = ReadText("請選擇：");
 
     switch (choice)
@@ -33,6 +33,12 @@ while (isRunning)
             break;
         case "5":
             AskRemove(inventory);
+            break;
+        case "6":
+            PrintLowStock(inventory);
+            break;
+        case "7":
+            PrintCategoryReport(inventory);
             break;
         case "0":
             isRunning = false;
@@ -131,6 +137,34 @@ partial class Program
             }
         }
         Console.WriteLine($"共 {all.Count} 項");
+    }
+
+    static void PrintLowStock(Inventory inventory)
+    {
+        Console.WriteLine("===== 要補貨清單 =====");
+        List<Product> lowList = inventory.GetLowStock();
+        if (lowList.Count == 0)
+        {
+            Console.WriteLine("沒有要補貨的商品");
+        }
+        else
+        {
+            foreach (Product p in lowList)
+            {
+                Console.WriteLine($"{p.Id} {p.Name}：庫存 {p.Stock}，安全庫存 {p.SafetyStock}");
+            }
+        }
+    }
+
+    static void PrintCategoryReport(Inventory inventory)
+    {
+        Console.WriteLine("===== 分類報表 =====");
+        List<CategorySummary> summaries = inventory.GetCategorySummaries();
+        foreach (CategorySummary s in summaries)
+        {
+            Console.WriteLine($"{s.Category}：{s.Count} 項，庫存金額 {s.TotalValue:N0} 元");
+        }
+        Console.WriteLine($"全部庫存金額 {inventory.GetTotalValue():N0} 元");
     }
 
     // ===== Try：叫 inventory，catch 決定怎麼顯示（第 57 課寫好的） =====
