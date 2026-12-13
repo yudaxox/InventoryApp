@@ -6,7 +6,7 @@ using System.Text.Json;
 ProductStore store = new ProductStore("products.json");
 Inventory inventory = new Inventory();
 
-List<Product> loaded = await TryLoadAsync(store);      // 等讀檔做完，拿到 List<Product>
+List<Product> loaded = await TryLoadAsync(store);      // 存檔壞掉也不會當掉
 if (loaded.Count == 0)
 {
     AddSampleProducts(inventory);                     // 第一次執行：放入範例商品
@@ -27,7 +27,7 @@ while (isRunning)
     Console.WriteLine();
     Console.WriteLine("===== 庫存管理系統 =====");
     Console.WriteLine("1. 列出全部  2. 賣出  3. 進貨  4. 改價格  5. 刪除商品");
-    Console.WriteLine("6. 要補貨清單  7. 分類報表  8. 查分類  9. 新增商品  0. 離開");
+    Console.WriteLine("6. 要補貨清單  7. 分類報表  8. 查分類  9. 新增商品  10. 匯出補貨單  0. 離開");
     string choice = ReadText("請選擇：");
 
     switch (choice)
@@ -58,6 +58,9 @@ while (isRunning)
             break;
         case "9":
             AskAdd(inventory);
+            break;
+        case "10":
+            await ExportLowStockAsync(inventory);
             break;
         case "0":
             await store.SaveAsync(inventory.GetAll());   // 離開前存檔（第 59 課）
@@ -312,6 +315,21 @@ partial class Program
         {
             Console.WriteLine($"（存檔資料不對：{ex.Message}）");
             return new List<Product>();
+        }
+    }
+
+    static async Task ExportLowStockAsync(Inventory inventory) 
+    {
+        List<Product> lowList = inventory.GetLowStock();
+        if (lowList.Count == 0)
+        {
+            Console.WriteLine("沒有要補貨的商品，不用匯出");
+        }
+        else
+        {
+            ProductStore restockStore = new ProductStore("restock.json");
+            await restockStore.SaveAsync(lowList);
+            Console.WriteLine($"已匯出 {lowList.Count} 項到 restock.json");
         }
     }
 }
