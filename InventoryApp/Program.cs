@@ -1,11 +1,12 @@
 ﻿using InventoryApp.Models;
 using InventoryApp.Services;
+using System.Text.Json;
 
 // ===== 開始：從檔案讀商品（第 59 課） =====
 ProductStore store = new ProductStore("products.json");
 Inventory inventory = new Inventory();
 
-List<Product> loaded = await store.LoadAsync();      // 等讀檔做完，拿到 List<Product>
+List<Product> loaded = await TryLoadAsync(store);      // 等讀檔做完，拿到 List<Product>
 if (loaded.Count == 0)
 {
     AddSampleProducts(inventory);                     // 第一次執行：放入範例商品
@@ -293,6 +294,24 @@ partial class Program
         catch (ArgumentException ex)
         {
             Console.WriteLine($"刪除 {id}：失敗，{ex.Message}");
+        }
+    }
+
+    static async Task<List<Product>> TryLoadAsync(ProductStore store) 
+    {
+        try
+        {
+            return await store.LoadAsync();
+        }
+        catch (JsonException)
+        {
+            Console.WriteLine("（存檔格式壞掉了，讀不出來）");
+            return new List<Product>();
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"（存檔資料不對：{ex.Message}）");
+            return new List<Product>();
         }
     }
 }
