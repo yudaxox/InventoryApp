@@ -1,12 +1,24 @@
 ﻿using InventoryApp.Models;
 using InventoryApp.Services;
 
-// 先用固定的資料（第 59 課改成從檔案讀）
+// ===== 開始：從檔案讀商品（第 59 課） =====
+ProductStore store = new ProductStore("products.json");
 Inventory inventory = new Inventory();
-inventory.Add(new Product("P001", "原子筆", "文具", 15m, 40, 10));
-inventory.Add(new Product("P002", "筆記本", "文具", 45m, 8, 10));
-inventory.Add(new Product("P003", "礦泉水", "飲料", 20m, 24, 12));
-inventory.Add(new Product("P004", "橡皮擦", "文具", 10m, 3, 5));
+
+List<Product> loaded = await store.LoadAsync();      // 等讀檔做完，拿到 List<Product>
+if (loaded.Count == 0)
+{
+    AddSampleProducts(inventory);                     // 第一次執行：放入範例商品
+    Console.WriteLine("（放入範例商品）");
+}
+else
+{
+    foreach (Product p in loaded)
+    {
+        inventory.Add(p);                             // 讀回來的商品一個一個放進倉庫
+    }
+    Console.WriteLine($"（讀取存檔：{loaded.Count} 項商品）");
+}
 
 bool isRunning = true;
 while (isRunning)
@@ -47,6 +59,8 @@ while (isRunning)
             AskAdd(inventory);
             break;
         case "0":
+            await store.SaveAsync(inventory.GetAll());   // 離開前存檔（第 59 課）
+            Console.WriteLine("已存檔");
             isRunning = false;
             break;
         default:
@@ -58,6 +72,16 @@ Console.WriteLine("謝謝使用，再見！");
 
 partial class Program
 {
+    // ===== 範例商品（第一次執行用，第 59 課） =====
+
+    static void AddSampleProducts(Inventory inventory)
+    {
+        inventory.Add(new Product("P001", "原子筆", "文具", 15m, 40, 10));
+        inventory.Add(new Product("P002", "筆記本", "文具", 45m, 8, 10));
+        inventory.Add(new Product("P003", "礦泉水", "飲料", 20m, 24, 12));
+        inventory.Add(new Product("P004", "橡皮擦", "文具", 10m, 3, 5));
+    }
+
     // ===== 讀輸入的小幫手 =====
 
     static string ReadText(string prompt)
@@ -128,7 +152,6 @@ partial class Program
         string category = ReadText("分類：");
         Console.WriteLine($"===== {category} =====");
         List<Product> list = inventory.GetByCategory(category);
-
         if (list.Count == 0)
         {
             Console.WriteLine($"沒有「{category}」這個分類的商品");
@@ -151,7 +174,6 @@ partial class Program
         decimal price = ReadDecimal("價格：");
         int stock = ReadInt("庫存：");
         int safetyStock = ReadInt("安全庫存：");
-
         try
         {
             Product product = new Product(id, name, category, price, stock, safetyStock);
@@ -163,8 +185,6 @@ partial class Program
             Console.WriteLine($"新增 {id}：失敗，{ex.Message}");
         }
     }
-
-
 
     // ===== 印出 =====
 
@@ -214,7 +234,7 @@ partial class Program
         Console.WriteLine($"全部庫存金額 {inventory.GetTotalValue():N0} 元");
     }
 
-    // ===== Try：叫 inventory，catch 決定怎麼顯示（第 57 課寫好的） =====
+    // ===== Try：叫 inventory，catch 決定怎麼顯示 =====
 
     static void TrySell(Inventory inventory, string id, int qty)
     {
