@@ -9,7 +9,7 @@ public class Product
     public decimal Price { get; private set; }  // 價格（外面不能直接改）
     public int Stock { get; private set; }      // 庫存（外面不能直接改）
     public int SafetyStock { get; }             // 安全庫存：低於這個數字就要補貨
-
+    
     // 計算屬性：庫存低於安全庫存 → true
     public bool IsLowStock => Stock < SafetyStock;
 
