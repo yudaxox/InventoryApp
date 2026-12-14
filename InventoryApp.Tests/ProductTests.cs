@@ -60,5 +60,3 @@ public class ProductTests
         Assert.Equal("價格要大於 0", ex.Message);
     }
 }
-
-    

@@ -57,4 +57,37 @@ public class InventoryTests
 
         Assert.Equal("編號 P001 已經有了", ex.Message);
     }
+
+    [Fact]
+    public void Sell_NotFound_Throws()
+    {
+        Inventory inventory = CreateSample();
+
+        ArgumentException ex = Assert.Throws<ArgumentException>(() => inventory.Sell("P009", 1));
+
+        Assert.Equal("找不到編號 P009", ex.Message);
+    }
+
+    [Fact]
+    public void Remove_HasStock_Throws()
+    {
+        Inventory inventory = CreateSample();
+
+        InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => inventory.Remove("P003"));
+
+        Assert.Equal("礦泉水 還有 24 個，不能刪除", ex.Message);
+        Assert.Equal(4, inventory.GetAll().Count);
+    }
+
+    [Fact]
+    public void Remove_NoStock_Removed()
+    {
+        Inventory inventory = CreateSample();
+        inventory.Sell("P003", 24);
+
+        inventory.Remove("P003");
+
+        Assert.Null(inventory.Find("P003"));
+        Assert.Equal(3, inventory.GetAll().Count);
+    }
 }
