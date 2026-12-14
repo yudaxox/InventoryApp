@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="InventoryApp.Tests/InventoryApp.Tests.csproj" Id="1e0c7e61-7cd6-4dc0-8b69-b9380d01a6bb" />
   <Project Path="InventoryApp/InventoryApp.csproj" />
 </Solution>
