@@ -84,6 +84,15 @@ public class Inventory
         return _products.Sum(p => p.Stock);
     }
 
+    // 缺貨（庫存是 0）的商品，照編號排
+    public List<Product> GetOutOfStock()
+    {
+        return _products
+            .Where(p => p.Stock == 0)
+            .OrderBy(p => p.Id)
+            .ToList();
+    }
+
     // 各分類：有幾項、庫存金額，金額大的排前面
     public List<CategorySummary> GetCategorySummaries()
     {

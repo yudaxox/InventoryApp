@@ -103,4 +103,30 @@ public class InventoryTests
         Assert.Equal(75, total);                      // 40 + 8 + 24 + 3
         Assert.Equal(4, inventory.GetAll().Count);    // 商品還是 4 項
     }
+
+    // ===== 第 61 課：第 3 題 =====
+
+    [Fact]
+    public void GetOutOfStock_Sample_ReturnsEmpty()
+    {
+        Inventory inventory = CreateSample();
+
+        List<Product> outList = inventory.GetOutOfStock();
+
+        Assert.Empty(outList);
+    }
+
+    [Fact]
+    public void GetOutOfStock_SellAll_ByIdOrder()
+    {
+        Inventory inventory = CreateSample();
+        inventory.Sell("P004", 3);
+        inventory.Sell("P002", 8);
+        inventory.Add(new Product("P000", "尺", "文具", 25m, 0, 5));   // 編號最小，但最後才加入
+
+        List<Product> outList = inventory.GetOutOfStock();
+        List<string> ids = outList.Select(p => p.Id).ToList();
+
+        Assert.Equal(new List<string> { "P000", "P002", "P004" }, ids);
+    }
 }
