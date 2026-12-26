@@ -90,4 +90,17 @@ public class InventoryTests
         Assert.Null(inventory.Find("P003"));
         Assert.Equal(3, inventory.GetAll().Count);
     }
+
+    // ===== 第 61 課：範例 =====
+
+    [Fact]
+    public void GetTotalStock_Sample_Returns75()
+    {
+        Inventory inventory = CreateSample();
+
+        int total = inventory.GetTotalStock();
+
+        Assert.Equal(75, total);                      // 40 + 8 + 24 + 3
+        Assert.Equal(4, inventory.GetAll().Count);    // 商品還是 4 項
+    }
 }

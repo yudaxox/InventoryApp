@@ -78,6 +78,12 @@ public class Inventory
         return _products.Sum(p => p.Price * p.Stock);
     }
 
+    // 全部商品一共幾個：每個商品的庫存加起來（第 61 課）
+    public int GetTotalStock()
+    {
+        return _products.Sum(p => p.Stock);
+    }
+
     // 各分類：有幾項、庫存金額，金額大的排前面
     public List<CategorySummary> GetCategorySummaries()
     {
