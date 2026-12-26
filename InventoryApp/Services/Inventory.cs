@@ -7,6 +7,9 @@ public class Inventory
 {
     private List<Product> _products = new List<Product>();
 
+    // 低庫存通知（第 62 課，Observer）：賣出之後要補貨，就通知所有訂閱的
+    public event Action<Product>? LowStock;
+
     public void Add(Product product)
     {
         if (Find(product.Id) != null)
@@ -38,6 +41,10 @@ public class Inventory
     {
         Product product = GetProduct(id);
         product.RemoveStock(qty);
+        if (product.IsLowStock)
+        {
+            LowStock?.Invoke(product);      
+        }
     }
 
     public void ChangePrice(string id, decimal newPrice)

@@ -129,4 +129,30 @@ public class InventoryTests
 
         Assert.Equal(new List<string> { "P000", "P002", "P004" }, ids);
     }
+
+    // ===== 第 62 課：範例 =====
+
+    [Fact]
+    public void Sell_BecomesLow_RaisesLowStock()
+    {
+        Inventory inventory = CreateSample();
+        List<string> alerts = new List<string>();
+        inventory.LowStock += p => alerts.Add(p.Id);    // 訂閱：通知來了就記下編號
+
+        inventory.Sell("P001", 35);                      // 40 → 5，低於安全庫存 10
+
+        Assert.Equal(new List<string> { "P001" }, alerts);
+    }
+
+    [Fact]
+    public void Sell_StillEnough_NoLowStock()
+    {
+        Inventory inventory = CreateSample();
+        List<string> alerts = new List<string>();
+        inventory.LowStock += p => alerts.Add(p.Id);
+
+        inventory.Sell("P001", 5);                       // 40 → 35，還夠
+
+        Assert.Empty(alerts);
+    }
 }

@@ -6,6 +6,9 @@ using System.Text.Json;
 ProductStore store = new ProductStore("products.json");
 Inventory inventory = new Inventory();
 
+// 訂閱低庫存通知（第 62 課）：Inventory 不印，通知來了由 Program 決定怎麼顯示
+inventory.LowStock += p => Console.WriteLine($"⚠ 低庫存通知：{p.Name} 只剩 {p.Stock} 個，要補貨了");
+
 List<Product> loaded = await TryLoadAsync(store);      // 存檔壞掉也不會當掉
 if (loaded.Count == 0)
 {
