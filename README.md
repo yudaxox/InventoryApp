@@ -13,7 +13,7 @@ C# 主控台程式（.NET 10），幫小店管理商品庫存：賣出、進貨�
 - 物件導向：類別、封裝（private set）、自訂例外
 - LINQ：Where、OrderBy、Sum、GroupBy
 - JSON 序列化（System.Text.Json）、async / await
-- xUnit 單元測試（15 個）
+- xUnit 單元測試（18 個）
 - Git / GitHub
 
 ## 專案結構
