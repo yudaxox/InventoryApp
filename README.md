@@ -11,9 +11,10 @@ C# 主控台程式（.NET 10），幫小店管理商品庫存：賣出、進貨�
 
 ## 用到的技術
 - 物件導向：類別、封裝（private set）、自訂例外
-- LINQ：Where、OrderBy、Sum、GroupBy
+- LINQ：Where、OrderBy、Sum、GroupBy、FirstOrDefault
+- 事件（event）：低庫存通知（Observer 模式）
 - JSON 序列化（System.Text.Json）、async / await
-- xUnit 單元測試（18 個）
+- xUnit 單元測試（22 個）
 - Git / GitHub
 
 ## 專案結構
