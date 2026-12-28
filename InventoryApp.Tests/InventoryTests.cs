@@ -155,4 +155,28 @@ public class InventoryTests
 
         Assert.Empty(alerts);
     }
+
+    // ===== 第 63 課：範例（參考型別） =====
+
+    [Fact]
+    public void GetAll_ClearList_InventoryKeepsProducts()
+    {
+        Inventory inventory = CreateSample();
+
+        List<Product> list = inventory.GetAll();   // ToList 做出一張新的清單
+        list.Clear();                               // 清掉的是這張新清單
+
+        Assert.Equal(4, inventory.GetAll().Count);  // 倉庫的 _products 還是 4 項
+    }
+
+    [Fact]
+    public void GetAll_ChangeProduct_SameObject()
+    {
+        Inventory inventory = CreateSample();
+
+        Product p = inventory.GetAll()[0];          // 從新清單拿出 P001（40 個）
+        p.AddStock(10);                             // 對它進貨 10 個
+
+        Assert.Equal(85, inventory.GetTotalStock()); // 75 + 10：倉庫裡的 P001 也變了
+    }
 }

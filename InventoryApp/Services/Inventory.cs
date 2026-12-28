@@ -21,14 +21,7 @@ public class Inventory
 
     public Product? Find(string id)
     {
-        foreach (Product p in _products)
-        {
-            if (p.Id == id)
-            {
-                return p;
-            }
-        }
-        return null;
+        return _products.FirstOrDefault(p => p.Id == id);
     }
 
     public void Restock(string id, int qty)
@@ -43,7 +36,7 @@ public class Inventory
         product.RemoveStock(qty);
         if (product.IsLowStock)
         {
-            LowStock?.Invoke(product);      
+            LowStock?.Invoke(product);
         }
     }
 
@@ -126,5 +119,5 @@ public class Inventory
             throw new ArgumentException($"找不到編號 {id}");
         }
         return product;
-    }  
+    }
 }
